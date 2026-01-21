@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快速分享 - 中药性格测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #8B4513;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #8B4513;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .method {
+            background: #FFF8DC;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #8B4513;
+        }
+
+        .method-title {
+            font-weight: bold;
+            color: #8B4513;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .steps {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #A0522D;
+            transform: translateY(-2px);
+        }
+
+        .url-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            word-break: break-all;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .qrcode-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        #qrcode {
+            display: inline-block;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 快速分享中药性格测试</h1>
+
+        <div class="section">
+            <div class="section-title">🌐 方法一：本地访问(最快)</div>
+            <div class="method">
+                <div class="method-title">1️⃣ 启动本地服务器</div>
+                <div class="steps">
+                    Windows: 双击运行 <strong>启动服务器.bat</strong><br>
+                    Mac/Linux: 运行 <strong>./启动服务器.sh</strong>
+                </div>
+            </div>
+
+            <div class="method">
+                <div class="method-title">2️⃣ 查看电脑IP地址</div>
+                <button class="btn" onclick="showIP()">📍 显示电脑IP</button>
+                <div id="ipResult" style="display:none;" class="url-box"></div>
+                <div class="steps">
+                    Windows: 运行 <strong>查看电脑IP.bat</strong><br>
+                    或在命令行输入: <code>ipconfig</code>
+                </div>
+            </div>
+
+            <div class="method">
+                <div class="method-title">3️⃣ 手机访问</div>
+                <div class="steps">
+                    • 确保手机和电脑连接<strong>同一WiFi</strong><br>
+                    • 手机浏览器输入:<br>
+                    <div class="url-box" id="localUrl">
+                        http://你的IP地址:8000/herbal-test.html
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🔗 方法二：在线部署(永久)</div>
+            
+            <div class="method">
+                <div class="method-title">GitHub Pages(免费)</div>
+                <button class="btn" onclick="window.open('https://pages.github.com/', '_blank')">
+                    🚀 前往 GitHub Pages
+                </button>
+                <div class="steps">
+                    1. 创建GitHub仓库<br>
+                    2. 上传所有文件<br>
+                    3. 启用Pages功能<br>
+                    4. 获得永久网址
+                </div>
+            </div>
+
+            <div class="method">
+                <div class="method-title">Netlify(免费)</div>
+                <button class="btn" onclick="window.open('https://app.netlify.com/drop', '_blank')">
+                    🎯 前往 Netlify Drop
+                </button>
+                <div class="steps">
+                    1. 将文件夹拖入网页<br>
+                    2. 自动部署<br>
+                    3. 立即获得网址
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📤 方法三：文件传输</div>
+            <div class="method">
+                <div class="method-title">传输到手机</div>
+                <div class="steps">
+                    • 微信/QQ发送文件<br>
+                    • 云盘分享(百度网盘、夸克等)<br>
+                    • AirDrop(苹果设备)<br>
+                    • 蓝牙传输<br>
+                    <br>
+                    手机收到后,用浏览器打开 <strong>herbal-test.html</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📱 生成二维码</div>
+            <div class="method">
+                <input type="text" id="urlInput" placeholder="输入你的网址(部署后)" 
+                    style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; margin-bottom: 10px;">
+                <button class="btn" onclick="generateQR()">生成二维码</button>
+                <div class="qrcode-container">
+                    <div id="qrcode"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip">
+            <strong>💡 提示:</strong><br>
+            • 本地访问需要电脑和手机在同一WiFi<br>
+            • 部署到网站后可以永久访问<br>
+            • 支持安装为手机应用(PWA)<br>
+            • 详细说明请查看 <strong>分享指南.md</strong>
+        </div>
+
+        <button class="btn" onclick="window.open('herbal-test.html', '_blank')" 
+            style="background: linear-gradient(45deg, #8B4513, #D2691E);">
+            🌿 立即开始测试
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script>
+        let qrcodeInstance = null;
+
+        // 显示IP地址
+        function showIP() {
+            const result = document.getElementById('ipResult');
+            result.style.display = 'block';
+            result.innerHTML = `
+                <strong>Windows:</strong> 打开命令提示符,输入 <code>ipconfig</code><br>
+                <strong>Mac:</strong> 打开终端,输入 <code>ifconfig</code><br>
+                <strong>Linux:</strong> 打开终端,输入 <code>ip addr show</code><br><br>
+                找到 IPv4 地址(通常是 192.168.x.x 或 10.0.x.x)<br>
+                然后访问: <code>http://你的IP:8000/herbal-test.html</code>
+            `;
+
+            // 尝试获取本地IP(仅部分浏览器支持)
+            try {
+                const rtc = new RTCPeerConnection({iceServers:[]});
+                rtc.createDataChannel('');
+                rtc.createOffer().then(offer => rtc.setLocalDescription(offer));
+                rtc.onicecandidate = (event) => {
+                    if (event.candidate) {
+                        const ip = /([0-9]{1,3}\.){3}[0-9]{1,3}/.exec(event.candidate.candidate);
+                        if (ip) {
+                            const localUrl = `http://${ip[0]}:8000/herbal-test.html`;
+                            document.getElementById('localUrl').textContent = localUrl;
+                            result.innerHTML += `<br><br>✅ 检测到IP: <strong>${ip[0]}</strong><br>访问: <code>${localUrl}</code>`;
+                        }
+                    }
+                };
+            } catch (e) {
+                console.log('无法自动检测IP');
+            }
+        }
+
+        // 生成二维码
+        function generateQR() {
+            const url = document.getElementById('urlInput').value;
+            const container = document.getElementById('qrcode');
+            
+            if (!url) {
+                alert('请先输入网址!');
+                return;
+            }
+
+            // 清除旧二维码
+            container.innerHTML = '';
+            
+            // 生成新二维码
+            qrcodeInstance = new QRCode(container, {
+                text: url,
+                width: 200,
+                height: 200,
+                colorDark: '#8B4513',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // 添加下载按钮
+            setTimeout(() => {
+                const canvas = container.querySelector('canvas');
+                if (canvas) {
+                    const downloadBtn = document.createElement('button');
+                    downloadBtn.className = 'btn';
+                    downloadBtn.textContent = '💾 保存二维码';
+                    downloadBtn.style.marginTop = '15px';
+                    downloadBtn.onclick = () => {
+                        const link = document.createElement('a');
+                        link.download = '中药性格测试-二维码.png';
+                        link.href = canvas.toDataURL();
+                        link.click();
+                    };
+                    container.appendChild(downloadBtn);
+                }
+            }, 100);
+        }
+
+        // 页面加载时尝试自动检测
+        window.addEventListener('load', () => {
+            // 自动设置当前页面URL
+            if (window.location.protocol !== 'file:') {
+                const currentUrl = window.location.href.replace('快速分享.html', 'herbal-test.html');
+                document.getElementById('urlInput').value = currentUrl;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="通过12个问题，发现你的中药性格类型！趣味心理测试，了解真实的自己。">
+    <title>中药性格测试 - 发现你的本草气质</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'KaiTi', 'SimSun', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* 开始页面 */
+        #startScreen {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 48px;
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                border-radius: 15px;
+            }
+
+            #startScreen {
+                padding: 40px 20px;
+            }
+
+            .title {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .herbal-decoration {
+                font-size: 50px;
+                margin: 20px 0;
+            }
+
+            .btn {
+                padding: 15px 40px;
+                font-size: 20px;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            #questionScreen {
+                padding: 20px;
+            }
+
+            .question-text {
+                font-size: 22px;
+                margin-bottom: 30px;
+            }
+
+            .option {
+                padding: 15px 20px;
+                font-size: 16px;
+            }
+
+            #resultScreen {
+                padding: 30px 20px;
+            }
+
+            .result-herb-icon {
+                font-size: 80px;
+            }
+
+            .result-title {
+                font-size: 32px;
+            }
+
+            .result-subtitle {
+                font-size: 18px;
+            }
+
+            .result-description {
+                font-size: 16px;
+                padding: 20px;
+                line-height: 1.8;
+            }
+
+            .result-traits {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-secondary {
+                padding: 12px 25px;
+                font-size: 16px;
+                margin: 5px;
+                display: block;
+                width: 100%;
+                max-width: 300px;
+                margin: 10px auto;
+            }
+        }
+
+        .herbal-decoration {
+            font-size: 60px;
+            margin: 30px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .btn {
+            padding: 18px 50px;
+            font-size: 24px;
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(139, 69, 19, 0.4);
+            font-family: 'KaiTi', serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(139, 69, 19, 0.6);
+        }
+
+        /* 问答页面 */
+        #questionScreen {
+            display: none;
+            padding: 40px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8B4513, #D2691E);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .question-number {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.5;
+            font-weight: bold;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 20px 30px;
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+            text-align: left;
+            color: #333;
+        }
+
+        .option:hover {
+            border-color: #8B4513;
+            background: #FFF8DC;
+            transform: translateX(10px);
+        }
+
+        .option.selected {
+            border-color: #8B4513;
+            background: #F4A460;
+            color: white;
+        }
+
+        /* 结果页面 */
+        #resultScreen {
+            display: none;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .result-herb-icon {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: zoomIn 0.8s ease;
+        }
+
+        @keyframes zoomIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .result-title {
+            font-size: 42px;
+            color: #8B4513;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .result-subtitle {
+            font-size: 22px;
+            color: #D2691E;
+            margin-bottom: 30px;
+        }
+
+        .result-description {
+            font-size: 18px;
+            color: #555;
+            line-height: 2;
+            margin-bottom: 30px;
+            text-align: left;
+            padding: 30px;
+            background: #FFF8DC;
+            border-radius: 15px;
+            border-left: 5px solid #8B4513;
+        }
+
+        .result-traits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .trait-item {
+            padding: 15px;
+            background: linear-gradient(135deg, #FFF8DC, #FFE4B5);
+            border-radius: 10px;
+            font-size: 16px;
+            color: #8B4513;
+        }
+
+        .trait-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .share-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px dashed #D2691E;
+        }
+
+        .btn-secondary {
+            padding: 12px 30px;
+            font-size: 18px;
+            background: white;
+            border: 2px solid #8B4513;
+            border-radius: 50px;
+            color: #8B4513;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 10px;
+            font-family: 'KaiTi', serif;
+        }
+
+        .btn-secondary:hover {
+            background: #8B4513;
+            color: white;
+        }
+
+        /* 装饰元素 */
+        .herb-pattern {
+            position: fixed;
+            opacity: 0.1;
+            font-size: 100px;
+            animation: drift 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translateX(-100px) rotate(0deg);
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px)) rotate(360deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Toast 动画 */
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            80% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+        }
+
+        /* 点击效果 */
+        .option:active {
+            transform: translateX(10px) scale(0.98);
+        }
+
+        .btn:active, .btn-secondary:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #8B4513;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A0522D;
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="herb-pattern" style="top: 10%; animation-delay: 0s;">🌿</div>
+    <div class="herb-pattern" style="top: 30%; animation-delay: 5s;">🍃</div>
+    <div class="herb-pattern" style="top: 50%; animation-delay: 10s;">🌾</div>
+    <div class="herb-pattern" style="top: 70%; animation-delay: 15s;">🌿</div>
+
+    <div class="container">
+        <!-- 开始页面 -->
+        <div id="startScreen">
+            <div class="herbal-decoration">🌿 本草 🌿</div>
+            <h1 class="title">中药性格测试</h1>
+            <p class="subtitle">
+                中医讲究"药食同源，性格相通"<br>
+                通过12个问题，发现你的本草气质<br>
+                看看你是温和的人参，还是热烈的当归？
+            </p>
+            <button class="btn" onclick="startTest()">开始测试</button>
+        </div>
+
+        <!-- 问答页面 -->
+        <div id="questionScreen">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <div class="question-number" id="questionNumber"></div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div id="resultScreen">
+            <div class="result-herb-icon" id="resultIcon"></div>
+            <h2 class="result-title" id="resultTitle"></h2>
+            <p class="result-subtitle" id="resultSubtitle"></p>
+            <div class="result-description" id="resultDescription"></div>
+            
+            <div class="result-traits" id="resultTraits"></div>
+
+            <div class="share-section">
+                <button class="btn-secondary" onclick="restartTest()">🔄 重新测试</button>
+                <button class="btn-secondary" onclick="shareResult()">📤 分享结果</button>
+                <button class="btn-secondary" onclick="generateQRCode()">📱 生成二维码</button>
+            </div>
+
+            <!-- 二维码弹窗 -->
+            <div id="qrcodeModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;">
+                <div style="background: white; padding: 30px; border-radius: 15px; text-align: center; max-width: 90%; position: relative;">
+                    <div style="position: absolute; top: 10px; right: 15px; font-size: 30px; cursor: pointer; color: #999;" onclick="closeQRCode()">×</div>
+                    <h3 style="color: #8B4513; margin-bottom: 20px; font-size: 20px;">扫码分享给朋友</h3>
+                    <div id="qrcodeContainer"></div>
+                    <p style="color: #666; margin-top: 20px; font-size: 14px;">长按保存图片或扫码访问</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="herbal-test.js"></script>
+    <script>
+        // PWA 注册
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker 注册成功'))
+                    .catch(err => console.log('Service Worker 注册失败', err));
+            });
+        }
+
+        // 安装提示
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // 显示安装提示
+            const installTip = document.createElement('div');
+            installTip.innerHTML = `
+                <div style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); 
+                    background: white; padding: 15px 25px; border-radius: 50px; 
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.3); z-index: 1000; 
+                    display: flex; align-items: center; gap: 15px;">
+                    <span style="color: #8B4513;">📱 安装到手机，随时测试</span>
+                    <button onclick="installApp()" style="background: #8B4513; color: white; 
+                        border: none; padding: 8px 20px; border-radius: 20px; cursor: pointer;">
+                        安装
+                    </button>
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                        style="background: none; border: none; font-size: 20px; cursor: pointer;">×</button>
+                </div>
+            `;
+            document.body.appendChild(installTip);
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('用户接受了安装');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+    </script>
+</body>
+</html>
